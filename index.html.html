@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ Một chút về chúng ta</title>
+<style>
+  :root {
+    --pink: #c85f82;
+    --pink2: #e9a9bd;
+    --pale: #fff1f5;
+    --cream: #fffaf8;
+    --ink: #553744;
+    --muted: #987985;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Noto Sans", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(circle at 12% 14%, #ffe3ec 0, transparent 34%),
+      radial-gradient(circle at 88% 82%, #f9dce6 0, transparent 32%),
+      linear-gradient(135deg, #fff9f8, #fff0f5);
+    overflow-x: hidden;
+  }
+
+  /* Background floating layer strictly behind the main card */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .float-item {
+    position: fixed;
+    bottom: -48px;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .float-heart {
+    color: #e28fa9;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+    animation-name: floatHeartUp;
+  }
+
+  .float-phrase {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #c85f82;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(255, 214, 228, 0.95), 0 0 14px rgba(255, 255, 255, 0.95);
+    animation-name: floatPhraseUp;
+  }
+
+  .float-phrase .fc-heart {
+    color: #e04f7a;
+    margin: 0 4px;
+    font-size: 1.05em;
+  }
+
+  @keyframes floatHeartUp {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--item-opacity, 0.36);
+    }
+    85% {
+      opacity: var(--item-opacity, 0.36);
+    }
+    100% {
+      transform: translateY(-118vh) rotate(24deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes floatPhraseUp {
+    0% {
+      transform: translateY(0) rotate(-2deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--item-opacity, 0.68);
+    }
+    50% {
+      transform: translateY(-58vh) rotate(2deg);
+      opacity: var(--item-opacity, 0.68);
+    }
+    88% {
+      opacity: var(--item-opacity, 0.68);
+    }
+    100% {
+      transform: translateY(-118vh) rotate(-2deg);
+      opacity: 0;
+    }
+  }
+
+  /* Main layout wrapper */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+  }
+
+  .card {
+    width: min(600px, 100%);
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(222, 157, 179, 0.38);
+    border-radius: 28px;
+    padding: clamp(24px, 5vw, 44px);
+    box-shadow: 0 22px 70px rgba(170, 91, 119, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .brand {
+    text-align: center;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 16px;
+  }
+
+  .brand span {
+    font-size: 16px;
+    letter-spacing: 0;
+    margin: 0 7px;
+  }
+
+  h1 {
+    font-size: clamp(29px, 7vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    margin: 0 0 10px;
+    color: #713f53;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 auto 26px;
+    max-width: 410px;
+  }
+
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #f6e3e9;
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+
+  .progress > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #d77d9b, #efb7c9);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .q-heart {
+    text-align: center;
+    color: #d98ba5;
+    font-size: 34px;
+    margin-bottom: 8px;
+    text-shadow: 0 5px 18px #f4cfdb;
+  }
+
+  .question {
+    text-align: center;
+    font-size: clamp(21px, 4.8vw, 27px);
+    font-weight: 600;
+    line-height: 1.48;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    min-height: 118px;
+  }
+
+  .choice {
+    border: 1.5px solid #f0d3dd;
+    background: #fffafb;
+    border-radius: 20px;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #9d526d;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .choice:hover {
+    transform: translateY(-3px);
+    border-color: #d98ba5;
+    box-shadow: 0 10px 24px rgba(233, 181, 199, 0.35);
+  }
+
+  .choice.selected {
+    background: linear-gradient(145deg, #fce6ed, #fff5f7);
+    border: 2px solid var(--pink);
+    box-shadow: 0 8px 24px rgba(216, 138, 165, 0.3);
+  }
+
+  .choice.dodging-fixed {
+    position: fixed !important;
+    z-index: 40;
+    margin: 0;
+    transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    box-shadow: 0 14px 32px rgba(200, 95, 130, 0.28);
+  }
+
+  .choice strong {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .choice small {
+    font-size: 11px;
+    color: #b27b8e;
+  }
+
+  .choice .symbol {
+    font-size: 20px;
+    color: #d27b98;
+  }
+
+  .hint {
+    text-align: center;
+    color: #a98994;
+    font-size: 12px;
+    margin: 18px 0 22px;
+    min-height: 18px;
+  }
+
+  .next {
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 20px;
+    background: linear-gradient(100deg, #c65c80, #dc8da7);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(198, 92, 128, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .next:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(198, 92, 128, 0.34);
+  }
+
+  .next:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .footer {
+    text-align: center;
+    color: #b18b98;
+    font-size: 11px;
+    margin-top: 22px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Note & Done steps */
+  .note-label {
+    display: block;
+    text-align: left;
+    color: #8e5b70;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+  }
+
+  .note-input,
+  .note-box {
+    width: 100%;
+    border: 1.5px solid #edcfda;
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: #fffafb;
+    color: var(--ink);
+    font: 14px/1.6 "Inter", "Noto Sans", "Segoe UI", Arial, sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .note-box {
+    min-height: 128px;
+    resize: vertical;
+  }
+
+  .note-input:focus,
+  .note-box:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #f8e1e9;
+  }
+
+  .note-help {
+    font-size: 11px;
+    color: #a98994;
+    text-align: left;
+    margin: 8px 2px 20px;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .done-icon {
+    font-size: 62px;
+    color: #d47c99;
+    margin: 4px 0 14px;
+  }
+
+  .done h1 {
+    font-size: 36px;
+  }
+
+  .done p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  /* Admin link & panel */
+  .admin-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #b58a99;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .admin-link:hover {
+    color: var(--pink);
+  }
+
+  .admin h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: #713f53;
+    font-weight: 700;
+  }
+
+  .admin-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .stat-box {
+    background: #fff5f8;
+    border: 1px solid #f2d5e0;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-size: 22px;
+    color: var(--pink);
+  }
+
+  .stat-box span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .admin-list {
+    margin: 12px 0 18px;
+    display: grid;
+    gap: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .submission-item {
+    border: 1px solid #f1d6e0;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #fce8ef;
+    color: #9d4d6b;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+
+  .table-wrap {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #f3e2e8;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .admin table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  .admin th,
+  .admin td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid #f5e6ec;
+    vertical-align: top;
+  }
+
+  .admin th {
+    position: sticky;
+    top: 0;
+    background: #fff5f8;
+    color: #9b6378;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .admin-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  .secondary {
+    border: 1px solid #e8c5d1;
+    background: #fff7fa;
+    color: #98516b;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .secondary:hover {
+    background: #fcebf1;
+    transform: translateY(-1px);
+  }
+
+  .notice {
+    font-size: 12px;
+    color: #a27d8a;
+    background: #fff5f8;
+    border-radius: 12px;
+    padding: 12px;
+    line-height: 1.55;
+    margin-top: 16px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(12px);
+    background: #553744;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 10px 26px rgba(85, 55, 68, 0.28);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Password Modal */
+  .pw-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(85, 55, 68, 0.34);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 90;
+  }
+
+  .pw-modal[hidden] {
+    display: none;
+  }
+
+  .pw-card {
+    width: min(380px, 100%);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(222, 157, 179, 0.45);
+    border-radius: 26px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 64px rgba(170, 91, 119, 0.24);
+    text-align: center;
+  }
+
+  .pw-card h3 {
+    margin: 6px 0 8px;
+    font-size: 22px;
+    color: #713f53;
+    font-weight: 700;
+  }
+
+  .pw-card p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .pw-input {
+    width: 100%;
+    border: 1.5px solid #edcfda;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fffafb;
+    color: var(--ink);
+    font: 600 18px/1.2 "Inter", "Noto Sans", "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    letter-spacing: 0.24em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .pw-input::placeholder {
+    letter-spacing: normal;
+    font-size: 14px;
+    font-weight: 400;
+    color: #b898a3;
+  }
+
+  .pw-input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #f8e1e9;
+  }
+
+  .pw-error {
+    min-height: 20px;
+    margin: 9px 0 14px;
+    font-size: 12.5px;
+    color: #c9426c;
+    font-weight: 600;
+  }
+
+  .pw-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pw-actions .next {
+    padding: 12px 14px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .pw-actions .secondary {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 460px) {
+    .card {
+      border-radius: 23px;
+      padding: 24px 18px;
+    }
+    .choice {
+      min-height: 106px;
+    }
+    .choices {
+      min-height: 106px;
+      gap: 10px;
+    }
+    .question {
+      min-height: 96px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background animation layer -->
+<div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Password Modal -->
+<div class="pw-modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pw-card">
+    <div style="font-size:30px;color:#d98ba5;">♡</div>
+    <h3 id="pwTitle">Mở khóa thống kê</h3>
+    <p>Vui lòng nhập mật khẩu quản trị viên để xem kết quả bình chọn.</p>
+    <input class="pw-input" id="pwInput" type="password" inputmode="numeric" placeholder="Nhập mật khẩu..." autocomplete="off">
+    <div class="pw-error" id="pwError" role="alert"></div>
+    <div class="pw-actions">
+      <button class="secondary" id="pwCancel" type="button">Hủy</button>
+      <button class="next" id="pwSubmit" type="button">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Card -->
+<div class="wrap">
+  <main class="card" id="app">
+    <div class="brand"><span>♡</span> A LITTLE LOVE STORY <span>♡</span></div>
+
+    <!-- Quiz View -->
+    <section id="quiz">
+      <h1>Một chút về chúng ta</h1>
+      <p class="subtitle">Những câu hỏi nhỏ dành cho hai người. Hãy chọn theo cảm nhận thật lòng nhé!</p>
+      <div class="progress-row">
+        <span id="counter">CÂU HỎI 01 / 50</span>
+        <span id="percent">0% hoàn thành</span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="q-heart">♡</div>
+      <h2 class="question" id="question"></h2>
+      <div class="choices" id="choicesGrid">
+        <button class="choice" id="anh" type="button" aria-pressed="false">
+          <span class="symbol">♡</span>
+          <strong>ANH</strong>
+          <small id="anhHint">Chạm để chọn</small>
+        </button>
+        <button class="choice" id="em" type="button" aria-pressed="false">
+          <span class="symbol">♡</span>
+          <strong>EM</strong>
+          <small id="emHint">Chạm để chọn</small>
+        </button>
+      </div>
+      <p class="hint" id="hintText">Câu hỏi đầu tiên chỉ chọn được ANH thôi nhé ♡</p>
+      <button class="next" id="next" type="button" disabled>NEXT&nbsp; →</button>
+      <div class="footer">Mỗi lựa chọn là một điều đáng yêu ♡</div>
+    </section>
+
+    <!-- Note & Submission View -->
+    <section id="noteStep" hidden>
+      <div class="q-heart">♡</div>
+      <h1>Gửi lại một lời nhắn</h1>
+      <p class="subtitle">Có điều gì bạn muốn nhắc nhở, chia sẻ hoặc gửi đến người ấy không?</p>
+      <label class="note-label" for="respondentName">Tên hoặc biệt danh</label>
+      <input class="note-input" id="respondentName" type="text" maxlength="80" placeholder="Ví dụ: Anh, Em, Đạt, Tú...">
+      <label class="note-label" for="noteText">Lời nhắn của bạn (không bắt buộc)</label>
+      <textarea class="note-box" id="noteText" maxlength="1500" placeholder="Viết điều bạn muốn gửi gắm ở đây..."></textarea>
+      <p class="note-help">Bạn có thể để trống nếu chưa có điều gì muốn nhắn.</p>
+      <button class="next" id="submitNote" type="button">GỬI LỜI NHẮN ♡</button>
+    </section>
+
+    <!-- Thank You View -->
+    <section id="done" class="done center" hidden>
+      <div class="done-icon">♡</div>
+      <h1>Cảm ơn bạn!</h1>
+      <p>Bạn đã hoàn thành tất cả 50 câu hỏi.<br>Lời nhắn và lựa chọn của bạn đã được ghi nhận.</p>
+      <div class="admin-actions" style="justify-content:center;">
+        <button class="secondary" id="restartQuiz" type="button">Chơi lại từ đầu</button>
+      </div>
+      <div class="footer">WITH LOVE, ALWAYS · ĐẠT ♥ TÚ</div>
+    </section>
+
+    <!-- Admin Panel View -->
+    <section id="admin" class="admin" hidden>
+      <h2>Thống kê bình chọn</h2>
+      <p class="subtitle" style="text-align:left;margin:0 0 10px;" id="storageModeText">Đang tải dữ liệu...</p>
+      <div id="adminSummary"></div>
+      <div class="admin-actions">
+        <button class="secondary" id="refreshBtn" type="button">Tải lại dữ liệu</button>
+        <button class="secondary" id="exportCsv" type="button">Tải kết quả CSV</button>
+        <button class="secondary" id="resetBtn" type="button">Xóa dữ liệu trên thiết bị này</button>
+        <button class="secondary" id="closeAdmin" type="button">Đóng thống kê</button>
+      </div>
+      <div class="notice">
+        <b>Ghi chú:</b> Phiên bản offline lưu an toàn trên <code>localStorage</code> của thiết bị này.
+      </div>
+    </section>
+
+    <a class="admin-link" id="adminLink" href="#admin">Quản trị viên · Xem thống kê bình chọn</a>
+  </main>
+</div>
+
+<script>
+  (function () {
+    const questions = [
+      "Ai là người yêu nhiều hơn?",
+      "Ai là người hay ghen vô lý hơn?",
+      "Ai là người chủ động làm hoà trước?",
+      "Ai là người dễ tủi thân hơn?",
+      "Ai là người nhớ đối phương nhiều hơn?",
+      "Ai là người hay giận dỗi vì chuyện nhỏ?",
+      "Ai là người thích được ôm nhiều hơn?",
+      "Ai là người sợ mất đối phương hơn?",
+      "Ai là người cần được quan tâm nhiều hơn?",
+      "Ai là người thường xuyên nghĩ về tương lai của hai đứa?",
+      "Ai là người thích thể hiện tình cảm nơi đông người hơn?",
+      "Ai là người dễ xúc động khi nhận được bất ngờ?",
+      "Ai là người muốn dành nhiều thời gian bên đối phương hơn?",
+      "Ai là người hay suy nghĩ quá nhiều khi đối phương im lặng?",
+      "Ai là người khó chịu hơn khi đối phương không trả lời tin nhắn?",
+      "Ai là người dễ mềm lòng sau khi cãi nhau?",
+      "Ai là người thường nhường nhịn đối phương hơn?",
+      "Ai là người mong muốn kết hôn sớm hơn?",
+      "Ai là người hay tưởng tượng về đám cưới của hai đứa?",
+      "Ai là người muốn có con trước?",
+      "Ai là người quản lý tài chính gia đình tốt hơn?",
+      "Ai là người muốn mua nhà cho gia đình trước?",
+      "Ai là người muốn cùng đối phương đi du lịch khắp thế giới hơn?",
+      "Ai là người muốn sống gần bố mẹ hai bên hơn?",
+      "Ai là người có khả năng trở thành phụ huynh nghiêm khắc hơn?",
+      "Ai là người sẽ chiều con hơn?",
+      "Ai là người nấu ăn cho gia đình nhiều hơn?",
+      "Ai là người chăm sóc đối phương khi ốm tốt hơn?",
+      "Ai là người có khả năng dậy sớm chăm con hơn?",
+      "Ai là người nhớ những ngày kỷ niệm của gia đình hơn?",
+      "Ai là người muốn tổ chức những bữa cơm gia đình đông đủ hơn?",
+      "Ai là người chủ động vun vén gia đình hơn?",
+      "Ai là người có khả năng tiết kiệm tiền tốt hơn?",
+      "Ai là người muốn cùng đối phương già đi bên nhau hơn?",
+      "Ai là người sẵn sàng thay đổi bản thân vì mối quan hệ hơn?",
+      "Ai là người dễ tha thứ sau một sai lầm lớn hơn?",
+      "Ai là người sợ khoảng cách khiến tình cảm phai nhạt hơn?",
+      "Ai là người muốn nắm tay đối phương đến cuối đời hơn?",
+      "Nếu được lựa chọn lại từ đầu, ai vẫn sẽ chọn người kia?",
+      "Ai là người sẽ nói “mình cùng cố gắng nhé” khi hai đứa gặp khó khăn?",
+      "Ai là người tin rằng hai đứa sẽ ở bên nhau thật lâu?",
+      "Ai là người muốn xây một ngôi nhà có sân vườn nhỏ cho tương lai?",
+      "Ai là người lên kế hoạch cho những chuyến hẹn hò cuối tuần nhiều hơn?",
+      "Ai là người dễ rung động lại từ đầu chỉ vì một ánh nhìn?",
+      "Ai là người muốn lưu giữ mọi bức ảnh và kỷ niệm nhỏ của hai đứa?",
+      "Ai là người luôn giữ lời hứa về những dự định tương lai hơn?",
+      "Ai là người muốn cùng nhau đón thật nhiều mùa Noel và năm mới hơn?",
+      "Ai là người biết cách xoa dịu cảm xúc khi cả hai đều mệt mỏi?",
+      "Ai là người nghĩ rằng tình yêu đẹp nhất là khi cùng nhau trưởng thành?",
+      "Ai là người mong chờ nhất khoảnh khắc hai đứa chính thức về chung một nhà?"
+    ];
+
+    const FLOATING_PHRASES = [
+      "ĐẠT ♥ TÚ",
+      "Bà chã húi",
+      "Yêu iem nhìu",
+      "IU Vợ nhất",
+      "NHỚ BÀ CHÃ"
+    ];
+
+    const ADMIN_PASSWORD = "2206";
+    const LOCAL_KEY = "dat_tu_love_quiz_submissions_v1";
+    const dodgeMessages = [
+      "Đừng bấm EM nhé!",
+      "Chỉ được chọn ANH thôi!",
+      "Chạy mất rồi~",
+      "Bắt không được đâu ♡",
+      "Câu này là của ANH!"
+    ];
+
+    let index = 0;
+    let selected = new Set();
+    let answers = [];
+    let dodgeCount = 0;
+    let adminUnlocked = false;
+    let resetPending = false;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function loadLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalSubmissions(list) {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    /* Floating hearts across entire screen + romantic phrases strictly on left/right outer edges */
+    function buildBackground() {
+      const layer = $("bgLayer");
+      layer.innerHTML = "";
+
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement("div");
+        h.className = "float-item float-heart";
+        h.textContent = i % 2 === 0 ? "♡" : "♥";
+        h.style.left = (Math.random() * 96).toFixed(1) + "%";
+        h.style.fontSize = Math.round(14 + Math.random() * 18) + "px";
+        h.style.setProperty("--item-opacity", (0.28 + Math.random() * 0.22).toFixed(2));
+        h.style.animationDuration = (12 + Math.random() * 11).toFixed(1) + "s";
+        h.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+        layer.appendChild(h);
+      }
+
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement("div");
+        const isLeft = i % 2 === 0;
+        const phrase = FLOATING_PHRASES[i % FLOATING_PHRASES.length];
+        el.className = "float-item float-phrase";
+        if (phrase === "ĐẠT ♥ TÚ") {
+          el.innerHTML = 'ĐẠT<span class="fc-heart">♥</span>TÚ';
+        } else {
+          el.textContent = phrase;
+        }
+        el.style.left = isLeft
+          ? (2 + Math.random() * 16).toFixed(1) + "%"
+          : (76 + Math.random() * 16).toFixed(1) + "%";
+        el.style.fontSize = Math.round(14 + Math.random() * 6) + "px";
+        el.style.setProperty("--item-opacity", (0.64 + Math.random() * 0.1).toFixed(2));
+        el.style.animationDuration = (14 + Math.random() * 10).toFixed(1) + "s";
+        el.style.animationDelay = (-Math.random() * 20).toFixed(1) + "s";
+        layer.appendChild(el);
+      }
+    }
+
+    /* Playful dodging EM button on Question 1 */
+    function resetEmPosition() {
+      const emBtn = $("em");
+      emBtn.classList.remove("dodging-fixed");
+      emBtn.style.left = "";
+      emBtn.style.top = "";
+      emBtn.style.width = "";
+      emBtn.style.height = "";
+      emBtn.style.transform = "";
+    }
+
+    function dodgeEmButton() {
+      if (index !== 0) return;
+      const emBtn = $("em");
+      const rect = emBtn.getBoundingClientRect();
+      const w = Math.max(120, Math.min(rect.width || 160, 220));
+      const h = Math.max(96, Math.min(rect.height || 112, 130));
+      const margin = 18;
+
+      const maxX = Math.max(margin, window.innerWidth - w - margin);
+      const maxY = Math.max(margin, window.innerHeight - h - margin);
+
+      let nextX = margin;
+      let nextY = margin;
+      for (let i = 0; i < 12; i++) {
+        const candX = margin + Math.random() * (maxX - margin);
+        const candY = margin + Math.random() * (maxY - margin);
+        const dist = Math.hypot(candX - rect.left, candY - rect.top);
+        if (dist > 110 || i === 11) {
+          nextX = candX;
+          nextY = candY;
+          break;
+        }
+      }
+
+      if (!emBtn.classList.contains("dodging-fixed")) {
+        emBtn.style.width = w + "px";
+        emBtn.style.height = h + "px";
+        emBtn.style.left = rect.left + "px";
+        emBtn.style.top = rect.top + "px";
+        emBtn.classList.add("dodging-fixed");
+        void emBtn.offsetWidth;
+      }
+
+      emBtn.style.left = Math.round(nextX) + "px";
+      emBtn.style.top = Math.round(nextY) + "px";
+      const msg = dodgeMessages[dodgeCount % dodgeMessages.length];
+      dodgeCount++;
+      $("emHint").textContent = msg;
+      showToast(msg);
+    }
+
+    /* Quiz rendering */
+    function render() {
+      if (index >= questions.length) return;
+      $("question").textContent = questions[index];
+      $("counter").textContent = "CÂU HỎI " + String(index + 1).padStart(2, "0") + " / " + questions.length;
+      const pct = Math.round((index / questions.length) * 100);
+      $("percent").textContent = pct + "% hoàn thành";
+      $("bar").style.width = pct + "%";
+
+      if (index === 0) {
+        selected.delete("em");
+      } else {
+        resetEmPosition();
+      }
+
+      const anhOn = selected.has("anh");
+      const emOn = selected.has("em");
+      $("anh").classList.toggle("selected", anhOn);
+      $("anh").setAttribute("aria-pressed", String(anhOn));
+      $("anhHint").textContent = anhOn ? "Đã chọn ✓" : "Chạm để chọn";
+
+      $("em").classList.toggle("selected", emOn);
+      $("em").setAttribute("aria-pressed", String(emOn));
+      if (index === 0) {
+        $("emHint").textContent = dodgeCount > 0 ? dodgeMessages[(dodgeCount - 1) % dodgeMessages.length] : "Chạm thử xem ♡";
+        $("hintText").textContent = "Câu hỏi đầu tiên chỉ chọn được ANH thôi nhé ♡";
+      } else {
+        $("emHint").textContent = emOn ? "Đã chọn ✓" : "Chạm để chọn";
+        $("hintText").textContent = "Bạn có thể chọn ANH, EM hoặc cả hai.";
+      }
+
+      $("next").disabled = selected.size === 0;
+      $("next").textContent = index === questions.length - 1 ? "HOÀN TẤT ♡" : "NEXT  →";
+    }
+
+    function showSection(sectionId) {
+      $("quiz").hidden = sectionId !== "quiz";
+      $("noteStep").hidden = sectionId !== "noteStep";
+      $("done").hidden = sectionId !== "done";
+      $("admin").hidden = sectionId !== "admin";
+      $("adminLink").style.display = sectionId === "admin" ? "none" : "block";
+      if (sectionId !== "quiz") {
+        resetEmPosition();
+      }
+    }
+
+    /* Quiz events */
+    $("anh").addEventListener("click", () => {
+      if (selected.has("anh")) selected.delete("anh");
+      else selected.add("anh");
+      render();
+    });
+
+    const emBtn = $("em");
+    emBtn.addEventListener("mouseenter", () => {
+      if (index === 0) dodgeEmButton();
+    });
+    emBtn.addEventListener("touchstart", (e) => {
+      if (index === 0) {
+        e.preventDefault();
+        dodgeEmButton();
+      }
+    }, { passive: false });
+    emBtn.addEventListener("mousedown", (e) => {
+      if (index === 0) {
+        e.preventDefault();
+        dodgeEmButton();
+      }
+    });
+    emBtn.addEventListener("click", (e) => {
+      if (index === 0) {
+        e.preventDefault();
+        dodgeEmButton();
+        return;
+      }
+      if (selected.has("em")) selected.delete("em");
+      else selected.add("em");
+      render();
+    });
+
+    $("next").addEventListener("click", () => {
+      if (!selected.size) return;
+      if (index === 0) selected.delete("em");
+      answers[index] = {
+        question: questions[index],
+        choices: Array.from(selected)
+      };
+      selected = new Set();
+      resetEmPosition();
+      index++;
+      if (index >= questions.length) {
+        showSection("noteStep");
+      } else {
+        render();
+      }
+    });
+
+    $("submitNote").addEventListener("click", () => {
+      const respondentName = $("respondentName").value.trim() || "Người ẩn danh";
+      const note = $("noteText").value.trim();
+      const submission = {
+        respondentName: respondentName,
+        note: note,
+        submittedAt: new Date().toISOString(),
+        answers: questions.map((q, i) => answers[i] || { question: q, choices: [] })
+      };
+
+      const localList = loadLocalSubmissions();
+      localList.unshift(submission);
+      saveLocalSubmissions(localList);
+      showToast("Đã ghi nhận câu trả lời của bạn ♡");
+      showSection("done");
+    });
+
+    $("restartQuiz").addEventListener("click", () => {
+      index = 0;
+      selected = new Set();
+      answers = [];
+      dodgeCount = 0;
+      $("respondentName").value = "";
+      $("noteText").value = "";
+      resetEmPosition();
+      showSection("quiz");
+      render();
+    });
+
+    /* Password Modal */
+    function openPasswordModal() {
+      $("pwError").textContent = "";
+      $("pwInput").value = "";
+      $("pwModal").hidden = false;
+      setTimeout(() => $("pwInput").focus(), 40);
+    }
+
+    function closePasswordModal() {
+      $("pwModal").hidden = true;
+      $("pwError").textContent = "";
+      $("pwInput").value = "";
+    }
+
+    function verifyPassword() {
+      const val = $("pwInput").value.trim();
+      if (val === ADMIN_PASSWORD) {
+        adminUnlocked = true;
+        closePasswordModal();
+        showAdmin();
+      } else {
+        $("pwError").textContent = "Mật khẩu không đúng, thử lại nhé!";
+        $("pwInput").select();
+      }
+    }
+
+    $("adminLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (adminUnlocked) showAdmin();
+      else openPasswordModal();
+    });
+    $("pwCancel").addEventListener("click", closePasswordModal);
+    $("pwSubmit").addEventListener("click", verifyPassword);
+    $("pwInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyPassword();
+      }
+    });
+    $("pwModal").addEventListener("click", (e) => {
+      if (e.target === $("pwModal")) closePasswordModal();
+    });
+
+    /* Admin Panel */
+    function showAdmin() {
+      showSection("admin");
+      const list = loadLocalSubmissions();
+      const total = list.length;
+
+      $("storageModeText").textContent = "Chế độ offline — lưu trên thiết bị này (" + total + " lượt gửi).";
+
+      let totalAnhVotes = 0;
+      let totalEmVotes = 0;
+      const rows = questions.map((q, i) => {
+        const aCount = list.filter((s) => s.answers && s.answers[i] && s.answers[i].choices && s.answers[i].choices.includes("anh")).length;
+        const eCount = list.filter((s) => s.answers && s.answers[i] && s.answers[i].choices && s.answers[i].choices.includes("em")).length;
+        totalAnhVotes += aCount;
+        totalEmVotes += eCount;
+        return "<tr><td>" + (i + 1) + ". " + escapeHtml(q) + "</td><td><b>" + aCount + "</b></td><td><b>" + eCount + "</b></td></tr>";
+      }).join("");
+
+      const respondentCards = total
+        ? list.map((s, idx) => {
+            const answeredCount = (s.answers || []).filter((x) => x && x.choices && x.choices.length).length;
+            const timeText = s.submittedAt ? new Date(s.submittedAt).toLocaleString("vi-VN") : "";
+            const summaryChoices = (s.answers || [])
+              .map((x, qIdx) => {
+                const ch = (x && x.choices) || [];
+                if (!ch.length) return "";
+                const label = ch.map((c) => c === "anh" ? "ANH" : "EM").join(" & ");
+                return (qIdx + 1) + ":" + label;
+              })
+              .filter(Boolean)
+              .join(", ");
+            return `
+              <div class="submission-item">
+                <b>#${total - idx} · ${escapeHtml(s.respondentName || "Người ẩn danh")}</b>
+                <span class="badge">${answeredCount}/${questions.length} câu</span>
+                <div style="color:#987985;font-size:11px;margin-top:3px;">${escapeHtml(timeText)}</div>
+                <div style="margin-top:6px;">${s.note ? escapeHtml(s.note).replace(/\n/g, "<br>") : "<i>Không có lời nhắn</i>"}</div>
+                ${summaryChoices ? `<details style="margin-top:6px;font-size:11.5px;color:#8e5b70;"><summary style="cursor:pointer;">Xem chi tiết lựa chọn</summary><div style="margin-top:4px;line-height:1.5;">${escapeHtml(summaryChoices)}</div></details>` : ""}
+              </div>
+            `;
+          }).join("")
+        : '<p style="color:#987985;font-size:13px;text-align:center;margin:8px 0;">Chưa có lượt gửi nào.</p>';
+
+      $("adminSummary").innerHTML = `
+        <div class="admin-stats-bar">
+          <div class="stat-box"><strong>${total}</strong><span>Tổng lượt gửi</span></div>
+          <div class="stat-box"><strong>${totalAnhVotes} / ${totalEmVotes}</strong><span>Lượt ANH / EM</span></div>
+        </div>
+        <h3 style="font-size:14px;color:#713f53;margin:12px 0 8px;">Danh sách người trả lời</h3>
+        <div class="admin-list">${respondentCards}</div>
+        <h3 style="font-size:14px;color:#713f53;margin:14px 0 8px;">Tổng hợp 50 câu hỏi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Câu hỏi</th><th>ANH</th><th>EM</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    $("refreshBtn").addEventListener("click", () => {
+      showAdmin();
+      showToast("Đã tải lại dữ liệu");
+    });
+
+    $("exportCsv").addEventListener("click", () => {
+      const list = loadLocalSubmissions();
+      const lines = [
+        ["STT", "Câu hỏi", "Số lượt ANH", "Số lượt EM"],
+        ...questions.map((q, i) => [
+          i + 1,
+          q,
+          list.filter((s) => s.answers && s.answers[i] && s.answers[i].choices && s.answers[i].choices.includes("anh")).length,
+          list.filter((s) => s.answers && s.answers[i] && s.answers[i].choices && s.answers[i].choices.includes("em")).length
+        ]),
+        [],
+        ["Người trả lời", "Thời gian", "Lời nhắn"],
+        ...list.map((s) => [s.respondentName || "Người ẩn danh", s.submittedAt || "", s.note || ""])
+      ];
+      const csv = "\uFEFF" + lines.map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ket-qua-binh-chon-dat-tu.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      if (!resetPending) {
+        resetPending = true;
+        $("resetBtn").textContent = "Nhấn lần nữa để xác nhận xóa";
+        showToast("Nhấn thêm lần nữa để xóa dữ liệu trên thiết bị này");
+        setTimeout(() => {
+          resetPending = false;
+          $("resetBtn").textContent = "Xóa dữ liệu trên thiết bị này";
+        }, 4000);
+        return;
+      }
+      resetPending = false;
+      $("resetBtn").textContent = "Xóa dữ liệu trên thiết bị này";
+      localStorage.removeItem(LOCAL_KEY);
+      showAdmin();
+      showToast("Đã xóa dữ liệu trên thiết bị này");
+    });
+
+    $("closeAdmin").addEventListener("click", () => {
+      adminUnlocked = false;
+      resetPending = false;
+      $("resetBtn").textContent = "Xóa dữ liệu trên thiết bị này";
+      if (index >= questions.length) {
+        showSection(loadLocalSubmissions().length ? "done" : "noteStep");
+      } else {
+        showSection("quiz");
+        render();
+      }
+    });
+
+    /* Boot */
+    buildBackground();
+    render();
+  })();
+</script>
+</body>
+</html>
